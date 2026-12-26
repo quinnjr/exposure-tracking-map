@@ -3,3 +3,9 @@ allowBuilds:
   better-sqlite3: true
   esbuild: true
   prisma: true
+
+# Prisma 7 pins versions of these with known vulnerabilities. Drop an entry
+# once `pnpm why` shows Prisma asking for a patched version by itself.
+overrides:
+  '@prisma/config>effect': ^3.22.1
+  'prisma>mysql2': ^3.25.0
