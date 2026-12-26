@@ -1,5 +1,5 @@
-import { prisma } from '$lib/server/prisma';
-import { siteSitemapEntries, stateSummaries } from '$lib/server/queries';
+import { prisma } from '#lib/server/prisma.ts';
+import { siteSitemapEntries, stateSummaries } from '#lib/server/queries.ts';
 import type { RequestHandler } from './$types';
 
 const escapeXml = (s: string): string =>

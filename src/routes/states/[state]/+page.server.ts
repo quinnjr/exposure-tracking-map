@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit';
-import { prisma } from '$lib/server/prisma';
-import { sitesInState } from '$lib/server/queries';
-import { US_STATE_NAMES } from '$lib/seo';
+import { prisma } from '#lib/server/prisma.ts';
+import { sitesInState } from '#lib/server/queries.ts';
+import { US_STATE_NAMES } from '#lib/seo.ts';
 import type { PageServerLoad } from './$types';
 
 /**

@@ -2,14 +2,14 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import Seo from '$lib/components/Seo.svelte';
+  import Seo from '#lib/components/Seo.svelte';
   import {
     absoluteUrl,
     breadcrumbJsonLd,
     exposureSentence,
     stateName,
     titleCase
-  } from '$lib/seo';
+  } from '#lib/seo.ts';
   import type { PageData } from './$types';
 
   let { data }: { data: PageData } = $props();

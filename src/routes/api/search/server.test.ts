@@ -3,7 +3,7 @@ import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { GeocodeNotFoundError, GeocoderUnavailableError } from '$lib/server/geocode';
+import { GeocodeNotFoundError, GeocoderUnavailableError } from '#lib/server/geocode/index.ts';
 
 // Point at an isolated, throwaway SQLite file BEFORE importing the route
 // module — src/lib/server/prisma.ts instantiates its singleton PrismaClient
@@ -20,7 +20,7 @@ process.env.DATABASE_URL = `file:${join(mkdtempSync(join(tmpdir(), 'etm-search-r
 // the 422/503 error-mapping branches we mock searchSites itself at the
 // module boundary instead.
 const searchSites = vi.fn();
-vi.mock('$lib/server/search', () => ({ searchSites: (...args: unknown[]) => searchSites(...args) }));
+vi.mock('#lib/server/search.ts', () => ({ searchSites: (...args: unknown[]) => searchSites(...args) }));
 
 const { POST } = await import('./+server');
 

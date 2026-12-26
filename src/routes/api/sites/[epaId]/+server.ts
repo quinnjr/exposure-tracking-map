@@ -1,6 +1,6 @@
 import { error, json } from '@sveltejs/kit';
-import { prisma } from '$lib/server/prisma';
-import { siteDetail } from '$lib/server/queries';
+import { prisma } from '#lib/server/prisma.ts';
+import { siteDetail } from '#lib/server/queries.ts';
 import type { RequestHandler } from './$types';
 
 export const GET: RequestHandler = async ({ params }) => {

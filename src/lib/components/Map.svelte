@@ -1,10 +1,10 @@
 <!-- src/lib/components/Map.svelte -->
 <script lang="ts">
-  import { circlePolygon } from '$lib/geo/circle';
-  import type { LatLng } from '$lib/geo/types';
-  import { DEFAULT_RADIUS_MILES } from '$lib/radius';
-  import { MAPLIBRE_COLOR_EXPRESSION } from '$lib/statusColors';
-  import type { SiteFeatureCollection } from '$lib/types';
+  import { circlePolygon } from '#lib/geo/circle.ts';
+  import type { LatLng } from '#lib/geo/types.ts';
+  import { DEFAULT_RADIUS_MILES } from '#lib/radius.ts';
+  import { MAPLIBRE_COLOR_EXPRESSION } from '#lib/statusColors.ts';
+  import type { SiteFeatureCollection } from '#lib/types.ts';
   import * as maplibregl from 'maplibre-gl';
   import type { GeoJSONSource, LngLat, Map as MapLibreMap } from 'maplibre-gl';
   // MapLibre locates its worker by resolving `maplibre-gl-worker.mjs` against

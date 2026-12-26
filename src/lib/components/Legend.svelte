@@ -1,6 +1,6 @@
 <!-- src/lib/components/Legend.svelte -->
 <script lang="ts">
-  import { EXPOSURE_LEGEND } from '$lib/statusColors';
+  import { EXPOSURE_LEGEND } from '#lib/statusColors.ts';
 </script>
 
 <div

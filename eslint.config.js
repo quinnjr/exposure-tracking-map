@@ -4,7 +4,6 @@ import svelte from 'eslint-plugin-svelte';
 import svelteParser from 'svelte-eslint-parser';
 import unicorn from 'eslint-plugin-unicorn';
 import globals from 'globals';
-import svelteConfig from './svelte.config.js';
 
 export default ts.config(
   js.configs.recommended,
@@ -47,8 +46,7 @@ export default ts.config(
       parser: svelteParser,
       parserOptions: {
         parser: ts.parser,
-        extraFileExtensions: ['.svelte'],
-        svelteConfig
+        extraFileExtensions: ['.svelte']
       }
     }
   },

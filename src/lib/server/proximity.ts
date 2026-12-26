@@ -1,7 +1,7 @@
-import { haversineMiles } from '$lib/geo/haversine';
-import type { LatLng } from '$lib/geo/types';
-import { RADIUS_OPTIONS } from '$lib/radius';
-export { DEFAULT_RADIUS_MILES, RADIUS_OPTIONS } from '$lib/radius';
+import { haversineMiles } from '#lib/geo/haversine.ts';
+import type { LatLng } from '#lib/geo/types.ts';
+import { RADIUS_OPTIONS } from '#lib/radius.ts';
+export { DEFAULT_RADIUS_MILES, RADIUS_OPTIONS } from '#lib/radius.ts';
 
 export type Ranked<T> = T & { distanceMiles: number };
 

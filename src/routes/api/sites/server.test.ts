@@ -1,15 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { SiteFeatureCollection } from '$lib/types';
+import type { SiteFeatureCollection } from '#lib/types.ts';
 
 // This route only calls sitesGeoJson(prisma) and passes the result straight
 // through json(); it never touches Prisma's query-building surface itself.
-// Mocking $lib/server/queries at the module boundary (same technique as
+// Mocking #lib/server/queries at the module boundary (same technique as
 // api/search/server.test.ts) keeps this hermetic and avoids constructing the
-// real PrismaClient singleton from $lib/server/prisma outside a SvelteKit
+// real PrismaClient singleton from #lib/server/prisma outside a SvelteKit
 // runtime.
 const sitesGeoJson = vi.fn();
-vi.mock('$lib/server/queries', () => ({ sitesGeoJson: (...args: unknown[]) => sitesGeoJson(...args) }));
-vi.mock('$lib/server/prisma', () => ({ prisma: {} }));
+vi.mock('#lib/server/queries.ts', () => ({ sitesGeoJson: (...args: unknown[]) => sitesGeoJson(...args) }));
+vi.mock('#lib/server/prisma.ts', () => ({ prisma: {} }));
 
 const { GET } = await import('./+server');
 
@@ -48,7 +48,7 @@ describe('GET /api/sites', () => {
     expect(response.headers.get('content-type')).toBe('application/json');
   });
 
-  // Because $lib/server/queries is mocked at the module boundary, this file can
+  // Because #lib/server/queries is mocked at the module boundary, this file can
   // only own the route's own contract: status, headers, delegation to
   // sitesGeoJson(prisma), and that the query result is serialised through
   // unchanged. It deliberately does NOT assert the pin `properties` key set —

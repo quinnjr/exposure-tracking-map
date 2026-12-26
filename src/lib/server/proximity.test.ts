@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { boundingBox } from '$lib/geo/bbox';
-import { EARTH_RADIUS_MILES, haversineMiles } from '$lib/geo/haversine';
+import { boundingBox } from '#lib/geo/bbox.ts';
+import { EARTH_RADIUS_MILES, haversineMiles } from '#lib/geo/haversine.ts';
 import {
   DEFAULT_RADIUS_MILES,
   isValidRadius,

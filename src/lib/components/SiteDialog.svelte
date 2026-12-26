@@ -1,7 +1,7 @@
 <!-- src/lib/components/SiteDialog.svelte -->
 <script lang="ts">
-  import type { SiteDetail } from '$lib/types';
-  import { exposureColor } from '$lib/statusColors';
+  import type { SiteDetail } from '#lib/types.ts';
+  import { exposureColor } from '#lib/statusColors.ts';
 
   type Props = {
     epaId: string | null;

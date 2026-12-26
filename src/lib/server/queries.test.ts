@@ -80,7 +80,7 @@ describe('sitesGeoJson', () => {
 
   // This is the one place the pin `properties` shape is pinned exhaustively.
   // It belongs here rather than in src/routes/api/sites/server.test.ts: that
-  // route test mocks $lib/server/queries wholesale, so asserting the shape
+  // route test mocks #lib/server/queries wholesale, so asserting the shape
   // there would only prove a hand-written fixture survives json(). Here the
   // object under assertion is produced by sitesGeoJson from a real row, so
   // renaming, adding, or dropping a key in the .map() above fails this test.

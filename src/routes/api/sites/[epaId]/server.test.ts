@@ -1,13 +1,13 @@
 import { isHttpError } from '@sveltejs/kit';
 import { describe, expect, it, vi } from 'vitest';
-import type { SiteDetail } from '$lib/types';
+import type { SiteDetail } from '#lib/types.ts';
 
 // Same technique as api/search/server.test.ts and api/sites/server.test.ts:
-// mock $lib/server/queries at the module boundary so this route test never
+// mock #lib/server/queries at the module boundary so this route test never
 // constructs the real PrismaClient singleton or touches a database.
 const siteDetail = vi.fn();
-vi.mock('$lib/server/queries', () => ({ siteDetail: (...args: unknown[]) => siteDetail(...args) }));
-vi.mock('$lib/server/prisma', () => ({ prisma: {} }));
+vi.mock('#lib/server/queries.ts', () => ({ siteDetail: (...args: unknown[]) => siteDetail(...args) }));
+vi.mock('#lib/server/prisma.ts', () => ({ prisma: {} }));
 
 const { GET } = await import('./+server');
 
