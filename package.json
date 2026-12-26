@@ -33,7 +33,7 @@
   "dependencies": {
     "@prisma/adapter-better-sqlite3": "^7.9.1",
     "@prisma/client": "^7.9.1",
-    "maplibre-gl": "^6.0.0"
+    "maplibre-gl": "^6.4.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
