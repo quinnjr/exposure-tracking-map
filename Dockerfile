@@ -1,23 +1,11 @@
 # syntax=docker/dockerfile:1
 
 # =============================================================================
-# Bun builds; Node installs and serves. Why, precisely:
+# Node installs, builds and serves; pnpm owns the dependency tree.
 #
-#   1. Bun's runtime cannot load this app's SQLite driver. Observed on Bun
-#      1.3.14: `better-sqlite3` fails with ERR_DLOPEN_FAILED (oven-sh/bun#4290),
-#      and `node:sqlite`, which the Prisma 7 chain also reaches for, is not
-#      implemented in Bun.
-#   2. `bun install` does not merely fail to build that native module — it
-#      does not install it at all. Observed on the same Bun version:
-#      `@prisma/adapter-better-sqlite3` lands, its `better-sqlite3` dependency
-#      does not. So Bun cannot own the dependency tree either.
-#   3. Bun CAN run `prisma generate` and the Vite/SvelteKit build, which is
-#      where it is genuinely fast.
-#
-# Hence: pnpm installs a lockfile-faithful tree with a correctly-built native
-# module, Bun consumes that tree to build, and Node serves the result.
-# Collapsing this to one runtime would mean replacing a working data layer,
-# which is not a trade worth making for a container.
+# The build stage used to run Vite under Bun for speed. Bun 1.3.14 crashes in
+# `vite build` on many CI runs ("panic: Segmentation fault ... a bug in Bun, not
+# your code"), so the build runs on the same Node as the other stages.
 # =============================================================================
 
 # ---- Stage 1: dependency tree + Prisma client, on Node ----------------------
@@ -39,20 +27,14 @@ COPY prisma ./prisma
 COPY prisma.config.ts ./
 RUN pnpm exec prisma generate
 
-# ---- Stage 2: build the app with Bun ----------------------------------------
-FROM oven/bun:1.3-alpine AS build
-WORKDIR /app
+# ---- Stage 2: build the app --------------------------------------------------
+FROM deps AS build
 
-# Reuse the tree pnpm produced. Every stage is Alpine/musl, so the native
-# binary is ABI-compatible across the copy; the build only resolves it anyway,
-# it is dlopen'd for the first time in the runtime stage.
-COPY --from=deps /app/node_modules ./node_modules
+# Reuses the installed tree and the generated Prisma client from stage 1.
 COPY . .
 
-# `--bun` forces Bun's own runtime. Without it, `bun run` honours each script's
-# node shebang and shells out to node, which does not exist in this image.
 ENV DATABASE_URL="file:/tmp/build-placeholder.db"
-RUN bun --bun run vite build
+RUN pnpm exec vite build
 
 # ---- Stage 3: prune to production deps --------------------------------------
 # Pruning must happen in a stage the runtime does NOT inherit. Docker layers are
