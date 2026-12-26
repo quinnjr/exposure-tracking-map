@@ -142,7 +142,7 @@ jobs:
 
       # Build only — the image is not pushed anywhere. This exists so a change
       # that breaks the multi-stage build (a moved file, a renamed script, a
-      # dependency that stops resolving under Bun) fails here rather than the
+      # dependency that stops resolving) fails here rather than the
       # next time someone deploys.
       - name: Build image
         uses: docker/build-push-action@v6
