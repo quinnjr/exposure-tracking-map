@@ -1,5 +1,5 @@
 import type { PrismaClient } from '@prisma/client';
-import { boundingBox } from '$lib/geo/bbox';
+import { boundingBox } from '#lib/geo/bbox.ts';
 import { geocode, type GeocodeOptions } from './geocode';
 import {
   DEFAULT_RADIUS_MILES,
@@ -8,8 +8,8 @@ import {
   withinRadius
 } from './proximity';
 
-export type { SearchResult, SearchResponse } from '$lib/types';
-import type { SearchResponse } from '$lib/types';
+export type { SearchResult, SearchResponse } from '#lib/types.ts';
+import type { SearchResponse } from '#lib/types.ts';
 
 export const NEAREST_FALLBACK_COUNT = 3;
 

@@ -1,5 +1,5 @@
-import { prisma } from '$lib/server/prisma';
-import { stateSummaries } from '$lib/server/queries';
+import { prisma } from '#lib/server/prisma.ts';
+import { stateSummaries } from '#lib/server/queries.ts';
 import type { PageServerLoad } from './$types';
 
 /** Hub page. Its real job is to give crawlers a path from `/` to all 1,840

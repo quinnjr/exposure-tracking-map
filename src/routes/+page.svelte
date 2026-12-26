@@ -1,16 +1,16 @@
 <!-- src/routes/+page.svelte -->
 <script lang="ts">
-  import { type AddressParts, EMPTY_ADDRESS } from '$lib/address';
-  import AddressSearch from '$lib/components/AddressSearch.svelte';
-  import Map from '$lib/components/Map.svelte';
-  import ResultsList from '$lib/components/ResultsList.svelte';
-  import SiteDialog from '$lib/components/SiteDialog.svelte';
-  import { DEFAULT_RADIUS_MILES } from '$lib/radius';
-  import type { SearchResponse, SiteFeatureCollection } from '$lib/types';
+  import { type AddressParts, EMPTY_ADDRESS } from '#lib/address.ts';
+  import AddressSearch from '#lib/components/AddressSearch.svelte';
+  import Map from '#lib/components/Map.svelte';
+  import ResultsList from '#lib/components/ResultsList.svelte';
+  import SiteDialog from '#lib/components/SiteDialog.svelte';
+  import { DEFAULT_RADIUS_MILES } from '#lib/radius.ts';
+  import type { SearchResponse, SiteFeatureCollection } from '#lib/types.ts';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import Seo from '$lib/components/Seo.svelte';
-  import { absoluteUrl, datasetJsonLd, websiteJsonLd } from '$lib/seo';
+  import Seo from '#lib/components/Seo.svelte';
+  import { absoluteUrl, datasetJsonLd, websiteJsonLd } from '#lib/seo.ts';
   import { onMount } from 'svelte';
 
   let features = $state<SiteFeatureCollection>({ type: 'FeatureCollection', features: [] });

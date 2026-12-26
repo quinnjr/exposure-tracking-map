@@ -1,8 +1,8 @@
 import { error, json } from '@sveltejs/kit';
-import { GeocodeNotFoundError, GeocoderUnavailableError } from '$lib/server/geocode';
-import { prisma } from '$lib/server/prisma';
-import { DEFAULT_RADIUS_MILES, isValidRadius } from '$lib/server/proximity';
-import { searchSites } from '$lib/server/search';
+import { GeocodeNotFoundError, GeocoderUnavailableError } from '#lib/server/geocode/index.ts';
+import { prisma } from '#lib/server/prisma.ts';
+import { DEFAULT_RADIUS_MILES, isValidRadius } from '#lib/server/proximity.ts';
+import { searchSites } from '#lib/server/search.ts';
 import type { RequestHandler } from './$types';
 
 // No real US street address needs more than this. Without a cap, a script

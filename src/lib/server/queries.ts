@@ -5,8 +5,8 @@ export type {
   SiteFeature,
   SiteFeatureCollection,
   SiteDetail
-} from '$lib/types';
-import type { SiteDetail, SiteFeatureCollection } from '$lib/types';
+} from '#lib/types.ts';
+import type { SiteDetail, SiteFeatureCollection } from '#lib/types.ts';
 
 /**
  * Every site as one GeoJSON FeatureCollection. At 1,840 features this is a few

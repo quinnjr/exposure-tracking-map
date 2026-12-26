@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import { boundingBox } from '$lib/geo/bbox';
+import { boundingBox } from '#lib/geo/bbox.ts';
 import { createTestDatabase, type TestDatabase } from '../../../tests/prisma-test-client';
 import { searchSites } from './search';
 

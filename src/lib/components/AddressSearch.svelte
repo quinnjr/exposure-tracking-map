@@ -1,7 +1,7 @@
 <!-- src/lib/components/AddressSearch.svelte -->
 <script lang="ts">
-  import { type AddressParts, composeAddress, isSubmittable, US_STATES } from '$lib/address';
-  import { RADIUS_OPTIONS } from '$lib/radius';
+  import { type AddressParts, composeAddress, isSubmittable, US_STATES } from '#lib/address.ts';
+  import { RADIUS_OPTIONS } from '#lib/radius.ts';
 
   type Props = {
     parts: AddressParts;

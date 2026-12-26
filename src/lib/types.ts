@@ -1,9 +1,9 @@
 /**
  * Client-safe shared types. This module must contain ONLY type declarations
- * — no functions, no constants, no imports from `$lib/server/*` — so that
+ * — no functions, no constants, no imports from `#lib/server/*` — so that
  * Svelte components can import these types without pulling in SvelteKit's
  * server-only-module guard (which errors on client code importing
- * `$lib/server/*`, even for type-only imports).
+ * `#lib/server/*`, even for type-only imports).
  */
 
 export type SitePinProperties = {

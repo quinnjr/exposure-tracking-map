@@ -1,6 +1,6 @@
 <!-- src/lib/components/Seo.svelte -->
 <script lang="ts">
-  import { SITE_NAME, type SeoMeta } from '$lib/seo';
+  import { SITE_NAME, type SeoMeta } from '#lib/seo.ts';
 
   let { title, description, canonical, jsonLd = [], robots }: SeoMeta = $props();
 

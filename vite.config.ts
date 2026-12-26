@@ -1,10 +1,12 @@
 /// <reference types="vitest/config" />
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [tailwindcss(), sveltekit()],
+  plugins: [tailwindcss(), sveltekit({ adapter: adapter(), preprocess: vitePreprocess() })],
 
   // MapLibre renders in a Web Worker, and Vite's dependency pre-bundler does not
   // emit its worker entry — dev fails with "The file does not exist at

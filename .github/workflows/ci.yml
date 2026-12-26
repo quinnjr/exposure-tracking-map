@@ -46,13 +46,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # svelte-kit sync generates .svelte-kit/tsconfig.json, which tsconfig.json
+      # svelte-kit sync generates $app/tsconfig in node_modules, which tsconfig.json
       # extends. Run explicitly rather than trusting the `prepare` lifecycle
       # hook: observed against pnpm 11.18.0 (pinned above) that pnpm does NOT
       # fire `prepare` on a fresh `install --frozen-lockfile`, so `pnpm check`
-      # would fail on a clean checkout with "Cannot read file
-      # .svelte-kit/tsconfig.json". `pnpm test` needs it too, to resolve the
-      # `$lib`/`$types` aliases — note it does NOT type-check, since it is
+      # would fail on a clean checkout with a missing
+      # `$app/tsconfig`. `pnpm test` needs it too, to resolve the `$types`
+      # alias — note it does NOT type-check, since it is
       # `vitest run` with no `test.typecheck` block.
       - run: pnpm exec svelte-kit sync
 
@@ -99,13 +99,13 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-      # svelte-kit sync generates .svelte-kit/tsconfig.json, which tsconfig.json
+      # svelte-kit sync generates $app/tsconfig in node_modules, which tsconfig.json
       # extends. Run explicitly rather than trusting the `prepare` lifecycle
       # hook: observed against pnpm 11.18.0 (pinned above) that pnpm does NOT
       # fire `prepare` on a fresh `install --frozen-lockfile`, so `pnpm check`
-      # would fail on a clean checkout with "Cannot read file
-      # .svelte-kit/tsconfig.json". `pnpm test` needs it too, to resolve the
-      # `$lib`/`$types` aliases — note it does NOT type-check, since it is
+      # would fail on a clean checkout with a missing
+      # `$app/tsconfig`. `pnpm test` needs it too, to resolve the `$types`
+      # alias — note it does NOT type-check, since it is
       # `vitest run` with no `test.typecheck` block.
       - run: pnpm exec svelte-kit sync
 

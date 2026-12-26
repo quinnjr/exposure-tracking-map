@@ -1,7 +1,7 @@
 <!-- src/lib/components/ResultsList.svelte -->
 <script lang="ts">
-  import { exposureColor } from '$lib/statusColors';
-  import type { SearchResponse } from '$lib/types';
+  import { exposureColor } from '#lib/statusColors.ts';
+  import type { SearchResponse } from '#lib/types.ts';
 
   type Props = {
     response: SearchResponse | null;
